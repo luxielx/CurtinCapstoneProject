@@ -1,0 +1,26 @@
+# SDR Satellite Signal Detection Pipeline Configuration
+# Adjust these values for different satellites and environments
+
+center_freq_hz: 136800000      # 136.8 MHz - NOAA weather satellite band (default)
+sample_rate_hz: 240000         # 240 kHz bandwidth
+gain_db: auto                  # 'auto' or numeric value in dB
+
+num_chunks: 100                # ~100 seconds total observation
+nperseg: 1024                  # FFT window size
+noverlap: 512                  # FFT overlap
+
+# Detection thresholds (conservative defaults - tune per environment)
+snr_threshold_db: 6.0
+min_valid_ratio: 0.45
+min_drift_hz: 1500
+max_smoothness_hz: 8000
+
+# Paths (relative to project root)
+output_dir: data/results/
+raw_dir: data/raw/
+spec_dir: data/spectrograms/
+db_path: data/results/captures.sqlite3
+
+# Satellite info (for future TLE integration)
+target_satellite: "NOAA-19"
+tle_source: "SatNOGS"

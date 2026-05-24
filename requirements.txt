@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=7.0
+# pyrtlsdr>=0.3  # Uncomment after installing librtlsdr system package
+# For prototype without hardware, synthetic data is used
